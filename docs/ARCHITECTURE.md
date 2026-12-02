@@ -13,7 +13,7 @@
 | Design system | `css/tokens.css`, `css/components.css`, `css/views.css` | 171 / 673 / 666 |
 | Socle partagé | `src/domain/`, `src/infrastructure/`, `src/presentation/` (7 fichiers) | 2 400 |
 | PWA | `manifest.json`, `sw.js` | — |
-| Déploiement | `vercel.json` (Vercel, `https://traqhaccp.vercel.app/`) | — |
+| Déploiement | GitHub Pages, branche `gh-pages` (`https://fph-dev89.github.io/traqhaccp/`) — Vercel abandonné (quota) | — |
 
 L'entrée est **`index.html`** servie directement à la racine `/`.
 `/patisserie` et `/patisserie.html` redirigent en 308 permanent vers `/`.

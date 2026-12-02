@@ -2,7 +2,7 @@
 
 **Registre sanitaire numérique · Pâtisserie · version 4.0-registre**
 
-Application : **[https://traqhaccp.vercel.app](https://traqhaccp.vercel.app)**
+Application : **[https://fph-dev89.github.io/traqhaccp](https://fph-dev89.github.io/traqhaccp)**
 Référentiel : Règlement (CE) n° 852/2004 — Arrêté du 21 décembre 2009 — Note de service DGAL/SDSSA/2010-8075 — Arrêté du 26 juin 1986 (huiles de friture) — Guide de bonnes pratiques d'hygiène.
 
 Ce guide s'adresse à toute personne qui utilise l'application au quotidien : gérant, chef pâtissier, pâtissier, apprenti, extra. Il décrit **uniquement ce que l'application fait réellement** : chaque écran, chaque bouton, chaque étape, du premier paramétrage au contrôle de la DDPP.
@@ -63,7 +63,7 @@ Trois bénéfices mesurables au quotidien :
 
 ### 2.1 Sur ordinateur (laboratoire ou bureau)
 
-1. Ouvrez **Chrome** ou **Edge** et allez sur **[https://traqhaccp.vercel.app](https://traqhaccp.vercel.app)**.
+1. Ouvrez **Chrome** ou **Edge** et allez sur **[https://fph-dev89.github.io/traqhaccp](https://fph-dev89.github.io/traqhaccp)**.
 2. Connectez-vous (chapitre 3).
 3. Menu du navigateur → **Réglages** → onglet **Préférences** → encadré « Application » → **Installer**.
    *(L'installation ajoute un raccourci plein écran, sans barre d'adresse, et met l'application en cache pour l'usage hors connexion.)*

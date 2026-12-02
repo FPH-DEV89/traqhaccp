@@ -39,7 +39,7 @@ Ce manuel vous accompagne pas à pas : de la **création de votre compte** et de
 ## 1. Premiers pas : Accéder à l'application & Mode d'utilisation
 
 TraqHACCP est accessible directement depuis votre navigateur web à l'adresse officielle :
-👉 **https://traqhaccp.vercel.app/**
+👉 **https://fph-dev89.github.io/traqhaccp/**
 
 L'application fonctionne en mode connecté (cloud sécurisé Supabase) :
 Vos relevés sont synchronisés en temps réel et partagés entre tous les terminaux de l'établissement (tablettes de cuisine, smartphone du gérant, poste administratif). En cas de micro-coupure internet, le cache de résilience PWA prend le relais pour garantir la continuité du travail en cuisine.
@@ -50,7 +50,7 @@ Vos relevés sont synchronisés en temps réel et partagés entre tous les termi
 
 Pour démarrer avec le registre partagé connecté :
 
-1. Rendez-vous sur **TraqHACCP** ([https://traqhaccp.vercel.app/](https://traqhaccp.vercel.app/)). Le portail de connexion et d'inscription s'affiche directement.
+1. Rendez-vous sur **TraqHACCP** ([https://fph-dev89.github.io/traqhaccp/](https://fph-dev89.github.io/traqhaccp/)). Le portail de connexion et d'inscription s'affiche directement.
 2. Pour une première utilisation, cliquez sur l'onglet **« Créer un compte »**.
 3. Renseignez :
    - Le **Nom de l'établissement** (Raison sociale / Nom commercial, ex. *« Le Bistrot Gourmand »*),
@@ -197,7 +197,7 @@ En cas de contrôle inopiné des services sanitaires :
 TraqHACCP est une **Progressive Web App (PWA)**. Vous n'avez pas besoin de passer par un App Store :
 
 - **Sur iPad / iPhone (Safari)** :
-  1. Ouvrez https://traqhaccp.vercel.app/
+  1. Ouvrez https://fph-dev89.github.io/traqhaccp/
   2. Cliquez sur l'icône de partage (carré avec flèche vers le haut).
   3. Sélectionnez **« Sur l'écran d'accueil »**.
 - **Sur Tablette / Smartphone Android (Chrome)** :
