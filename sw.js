@@ -22,7 +22,7 @@
  * Les chemins ci-dessous correspondent aux fichiers RÉELLEMENT référencés par l'app livrée
  * (index.html → js/patisserie/app.js → fermeture d'imports).
  */
-const CACHE_NAME = 'traqhaccp-patisserie-20261203-v31';
+const CACHE_NAME = 'traqhaccp-patisserie-20261203-v32';
 
 /** Assets same-origin réellement chargés par index.html. */
 const ASSETS_TO_CACHE = [
@@ -33,6 +33,7 @@ const ASSETS_TO_CACHE = [
   './css/tokens.css',
   './css/components.css',
   './css/views.css',
+  './css/tailwind.css',
 
   // Entrée applicative + ses 17 modules
   './js/patisserie/app.js',
@@ -69,7 +70,7 @@ const ASSETS_TO_CACHE = [
 ];
 
 /** Tiers indispensable au rendu : sans lui l'app est peinte mais nue. */
-const CDN_CRITIQUE = ['cdn.tailwindcss.com'];
+const CDN_CRITIQUE = [];
 /** Tiers d'agrément : repli police système si absent. */
 const TIERS_SECONDAIRES = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
