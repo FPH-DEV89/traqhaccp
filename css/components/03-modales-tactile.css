@@ -233,8 +233,14 @@
 
 /* ---- Cibles tactiles ------------------------------------------------------ */
 @media (pointer: coarse) {
-  .btn, .seg__item, .palette__item { min-height: var(--touch); }
+  .btn, .seg__item, .palette__item, .category-pill, #pill-alerts, [id^="view-"] button.text-xs.font-semibold { min-height: var(--touch); }
   .icon-btn { min-width: var(--touch); min-height: var(--touch); }
   .checklist__check { min-width: var(--touch); min-height: var(--touch); }
 }
 
+
+/* Lisibilité mobile : aucun texte sous 12 px (les classes Tailwind text-[10px]/[11px] restent dans le HTML) */
+body .text-\[10px\], body .text-\[11px\] { font-size: 12px; }
+
+/* Téléphone : la déconnexion reste dans Réglages ; libère la place du titre dans l'en-tête */
+@media (max-width: 480px) { header button[onclick="deconnecterEtablissement()"] { display: none; } }
