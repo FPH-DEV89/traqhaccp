@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_CLE_SESSION } from '../../src/infrastructure/config.js';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../../src/infrastructure/config.js';
 
 /**
  * js/patisserie/ai-scanner.js
@@ -78,8 +78,7 @@ export function demoLabelData() {
 
 /**
  * Envoie l'image d'étiquette pour extraction par Vision IA.
- * Tente l'Edge Function Supabase `extract-label`, puis `./api/extract-label`,
- * puis une clé IA configurée localement. En l'absence des trois, LÈVE une erreur
+ * Appelle l'Edge Function Supabase `extract-label`. Si elle échoue, LÈVE une erreur
  * explicite : aucune donnée d'étiquette n'est inventée (voir DEMO_LABEL_DATA_URL).
  * 
  * @param {string} dataUrl - Image encodée en data URL
@@ -133,61 +132,10 @@ export async function extractLabelData(dataUrl) {
     }
   }
 
-  // 2. Repli endpoint serverless relatif (Vercel / serveur local avec /api).
-  try {
-    const headersApi = { 'Content-Type': 'application/json' };
-    try {
-      const brutSess = localStorage.getItem(SUPABASE_CLE_SESSION);
-      const token = brutSess ? JSON.parse(brutSess)?.access_token : '';
-      if (token) headersApi.Authorization = `Bearer ${token}`;
-    } catch { /* ignore */ }
-    const response = await fetch('./api/extract-label', {
-      method: 'POST',
-      headers: headersApi,
-      body: JSON.stringify({ image: base64Data, mimeType: 'image/jpeg' })
-    });
-
-    if (response.ok) {
-      const res = await response.json();
-      if (res.success && res.data) {
-        return normaliserExtraction(res.data);
-      }
-      endpointError = new Error(res.error || "Réponse inexploitable du service d'analyse.");
-    } else if (response.status !== 404 && !endpointError) {
-      const errJson = await response.json().catch(() => null);
-      endpointError = new Error(
-        (errJson && errJson.error) || `Service d'analyse d'images indisponible (HTTP ${response.status}).`
-      );
-    }
-  } catch (err) {
-    if (!endpointError) {
-      endpointError = /Failed to fetch|NetworkError|load failed/i.test(err.message || '')
-        ? new Error("Service d'analyse d'images injoignable (réseau).")
-        : err;
-    }
-  }
-
-  // 3. Mode secours : clé IA configurée dans Réglages > Préférences ou localStorage
-  let settingsKey = '';
-  try {
-    const rawSettings = localStorage.getItem('traq_settings');
-    settingsKey = rawSettings ? (JSON.parse(rawSettings).aiApiKey || '') : '';
-  } catch { /* ignore */ }
-  const localApiKey = String(settingsKey || localStorage.getItem('traqhaccp_openrouter_api_key') || '').trim();
-  if (localApiKey) {
-    try {
-      const directData = await callVisionProviderDirect(localApiKey, base64Data);
-      if (directData) return directData;
-    } catch (errDirect) {
-      console.error("Échec de l'analyse IA directe :", errDirect);
-      throw new Error(`Erreur du service d'analyse d'images : ${errDirect.message}`);
-    }
-  }
-
-  // 4. Aucun moyen d'analyse disponible : on le dit explicitement à l'appelant.
+  // 2. Aucun moyen d'analyse disponible : on le dit explicitement à l'appelant.
   //    On n'invente JAMAIS de lot, de DLC ni de fournisseur : le formulaire de
   //    saisie manuelle reste vide et l'opérateur saisit les valeurs de l'étiquette.
-  throw endpointError || new Error("Configurez votre clé API IA (Gemini, OpenRouter ou Groq) dans Réglages > Préférences pour activer le scan photo.");
+  throw endpointError || new Error("Service d'analyse d'images non configuré : saisis les valeurs de l'étiquette à la main.");
 }
 
 const VALID_CATEGORIES = ['cremerie', 'chocolat', 'fruits', 'farine', 'oeufs'];
@@ -319,88 +267,9 @@ export function normaliserExtraction(parsed) {
   };
 }
 
-/**
- * Appel direct au fournisseur Vision IA selon le préfixe de la clé API :
- * Gemini (`AIza…`), Groq (`gsk_…`), xAI (`xai-…`), NVIDIA NIM (`nvapi-…`) ou OpenRouter.
- */
-async function callVisionProviderDirect(apiKey, base64Data) {
-  const prompt = `Extrais fidèlement sous forme d'un objet JSON strict sans balises markdown :
-- "name" (nom complet du produit)
-- "supplier" (marque ou fournisseur)
-- "lot" (numéro de lot en majuscules sans le mot LOT ; si "voir date / DLC / DDM / DLUO", utiliser le code date ex: 28092026)
-- "dlcDate" (DLC "À consommer jusqu'au", DDM / DLUO "À consommer de préférence avant le / fin", EXP, format strict YYYY-MM-DD ; si MM/YYYY, dernier jour du mois)
-- "category" ("cremerie", "chocolat", "fruits", "farine", ou "oeufs")
-- "confidence" ("high", "medium", ou "low")`;
-
-  if (apiKey.startsWith('AIza')) {
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
-    const resp = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        contents: [{
-          parts: [
-            { text: prompt },
-            { inline_data: { mime_type: 'image/jpeg', data: base64Data } }
-          ]
-        }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
-      })
-    });
-    if (!resp.ok) {
-      const errText = await resp.text();
-      throw new Error(`Gemini status ${resp.status}: ${errText.slice(0, 180)}`);
-    }
-    const result = await resp.json();
-    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
-    return text ? normaliserExtraction(parseJsonLoose(text)) : null;
-  }
-
-  let endpoint = 'https://openrouter.ai/api/v1/chat/completions';
-  let model = 'google/gemini-2.5-flash';
-  const headers = { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' };
-  let isNvidia = false;
-  if (apiKey.startsWith('gsk_')) {
-    endpoint = 'https://api.groq.com/openai/v1/chat/completions';
-    model = 'meta-llama/llama-4-scout-17b-16e-instruct';
-  } else if (apiKey.startsWith('xai-')) {
-    endpoint = 'https://api.x.ai/v1/chat/completions';
-    model = 'grok-2-vision-1212';
-  } else if (apiKey.startsWith('nvapi-')) {
-    endpoint = 'https://integrate.api.nvidia.com/v1/chat/completions';
-    model = 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning';
-    isNvidia = true;
-  } else {
-    headers['HTTP-Referer'] = window.location.origin;
-    headers['X-Title'] = 'TraqHACCP';
-  }
-
-  const payload = {
-    model,
-    temperature: 0.1,
-    max_tokens: 500,
-    messages: [{
-      role: 'user',
-      content: [
-        { type: 'text', text: prompt },
-        { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${base64Data}` } }
-      ]
-    }]
-  };
-  if (isNvidia) payload.chat_template_kwargs = { enable_thinking: false };
-
-  const resp = await fetch(endpoint, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(payload)
-  });
-
-  if (!resp.ok) {
-    const errText = await resp.text();
-    throw new Error(`Vision API status ${resp.status}: ${errText.slice(0, 180)}`);
-  }
-
-  const result = await resp.json();
-  const text = result.choices?.[0]?.message?.content;
-  return text ? normaliserExtraction(parseJsonLoose(text)) : null;
-}
+// Purge des anciennes clés IA stockées dans le navigateur (le scan passe uniquement par Supabase).
+try {
+  localStorage.removeItem('traqhaccp_openrouter_api_key');
+  const st = JSON.parse(localStorage.getItem('traq_settings') || 'null');
+  if (st && 'aiApiKey' in st) { delete st.aiApiKey; localStorage.setItem('traq_settings', JSON.stringify(st)); }
+} catch { /* ignore */ }
