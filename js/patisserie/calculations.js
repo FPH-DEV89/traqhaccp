@@ -3,6 +3,8 @@
  */
 import { state, resolveFifoLot } from './state.js';
 
+export const DEFAULT_TVA_RATE = 0.055;
+
 export function calculateRecipeMetrics(recipe) {
   let costMatiereHT = 0;
   let maxPossible = Infinity;
@@ -22,7 +24,7 @@ export function calculateRecipeMetrics(recipe) {
     }
   });
 
-  const tvaRate = Number.isFinite(Number(recipe?.tvaRate)) ? Number(recipe.tvaRate) : 0.055;
+  const tvaRate = Number.isFinite(Number(recipe?.tvaRate)) ? Number(recipe.tvaRate) : DEFAULT_TVA_RATE;
   const sellingTTC = Number(recipe?.sellingPriceTTC) || 0;
   const prixVenteHT = sellingTTC / (1 + tvaRate);
   const marginBrute = Math.max(0, prixVenteHT - costMatiereHT);

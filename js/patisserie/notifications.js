@@ -297,20 +297,26 @@ function resumeOuverture() {
   showToast(urgentes ? `${libelle} dont ${urgentes} urgente${urgentes > 1 ? 's' : ''}` : libelle);
 }
 
+let alertesDemarrees = false;
+
 /**
  * Branche les alertes : résumé à l'ouverture, vérification immédiate, puis
  * toutes les cinq minutes et à chaque retour au premier plan.
- * Sans effet si le registre n'est pas chargé (portail de connexion affiché).
+ * Reste actif même si state.lots est vide au démarrage (lots ajoutés plus tard ou synchronisés).
  */
 export function demarrerAlertes() {
-  if (!state || !Array.isArray(state.lots) || !state.lots.length) return false;
+  if (!state || !Array.isArray(state.lots)) return false;
+  if (alertesDemarrees) return true;
+  alertesDemarrees = true;
   const reglages = lireReglages();
   if (reglages.alertsOnOpen !== false) resumeOuverture();
   verifierAlertes();
   window.setInterval(() => { verifierAlertes(); }, CADENCE_MS);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) verifierAlertes();
-  });
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) verifierAlertes();
+    });
+  }
   return true;
 }
 

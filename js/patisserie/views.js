@@ -2,7 +2,7 @@
  * TraqHACCP Pâtisserie — UI Render Functions
  */
 import { state, getCurrentOperator, computeLotStatus, resolveFifoLot } from './state.js';
-import { calculateRecipeMetrics, formatDateFr } from './calculations.js';
+import { calculateRecipeMetrics, DEFAULT_TVA_RATE, formatDateFr } from './calculations.js';
 import { playBeep } from './audio-toast.js';
 import { renderSettings, readSettings, esc } from './settings.js';
 import { NORMS } from '../../src/domain/haccp_norms.js';
@@ -435,7 +435,7 @@ export function updateTopMetrics() {
         totalVentesTTC += (s.totalTTC || 0);
         totalMarge += (s.marginTotal || 0);
       });
-      const totalVentesHT = totalVentesTTC / 1.10; // Base TVA moyenne pâtisserie 10%
+      const totalVentesHT = totalVentesTTC / (1 + DEFAULT_TVA_RATE);
       const margeRatio = totalVentesHT > 0 ? (totalMarge / totalVentesHT) * 100 : 0;
       const coutMatiere = Math.max(0, totalVentesHT - totalMarge);
       const coef = coutMatiere > 0 ? (totalVentesTTC / coutMatiere) : 0;

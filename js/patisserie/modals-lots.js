@@ -275,6 +275,7 @@ export function handleTraceFormSubmit(e) {
 export function deleteLot(id) {
   const cible = state.lots.find(l => l.id === id);
   if (!cible) return;
+  if (typeof confirm === 'function' && !confirm(`Supprimer le lot « ${cible.name} » (${cible.lot}) ?`)) return; // design-ignore: confirmation native demandée
   state.lots = state.lots.filter(l => l.id !== id);
   saveState();
   playBeep(520, 0.06);

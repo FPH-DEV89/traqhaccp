@@ -2,6 +2,7 @@
  * TraqHACCP Pâtisserie — Modales : fiches recettes et lignes d'ingrédients
  */
 import { genererId, saveState, state } from './state.js';
+import { DEFAULT_TVA_RATE } from './calculations.js';
 import { playBeep, showToast } from './audio-toast.js';
 import { esc } from './settings.js';
 import { renderRecipes, renderSalesCatalog, renderSalesHistory, updateTopMetrics } from './views.js';
@@ -110,7 +111,7 @@ export function handleRecipeFormSubmit(e) {
     name: name,
     icon: icon,
     sellingPriceTTC: price,
-    tvaRate: 0.055,
+    tvaRate: DEFAULT_TVA_RATE,
     ingredients: ingredients
   };
 
@@ -211,6 +212,7 @@ export function autoFillIngName(selectEl) {
 export function deleteRecipe(id) {
   const cible = state.recipes.find(r => r.id === id);
   if (!cible) return;
+  if (typeof confirm === 'function' && !confirm(`Supprimer la fiche recette « ${cible.name} » ?`)) return; // design-ignore: confirmation native demandée
   state.recipes = state.recipes.filter(r => r.id !== id);
   saveState();
   playBeep(520, 0.06);
