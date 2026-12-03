@@ -83,7 +83,7 @@ function preparerModale(m) {
   m.setAttribute('aria-modal', 'true');
   const titre = m.querySelector('h1, h2, h3, [id$="-modal-title"]');
   if (titre) {
-    if (!titre.id) titre.id = `${m.id}-titre`;
+    if (!titre.id) titre.id = `titre-${m.id}`;
     m.setAttribute('aria-labelledby', titre.id);
   }
 }
