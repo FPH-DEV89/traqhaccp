@@ -74,7 +74,7 @@ Chargés par `index.html` depuis `js/patisserie/` :
 - `auth.js` — authentification et session Supabase
 - `views.js` — rendu de chaque vue HACCP (traçabilité, recettes, ventes, DLC, équipe)
 - `state.js` — état partagé (session Supabase + persistance locale)
-- `modals.js` — composants modaux (formulaires, confirmations)
+- `modals.js` — point d'entrée des modales ; code dans `modals-core/lots/recipes/sales/dlc/operators.js`
 - `calculations.js` — calculs métier (DLC, coûts, scores)
 - `recall.js` — rappel produit et alertes
 - `audio-toast.js` — retour sonore et notifications toast

@@ -22,7 +22,7 @@
  * Les chemins ci-dessous correspondent aux fichiers RÉELLEMENT référencés par l'app livrée
  * (index.html → js/patisserie/app.js → fermeture d'imports).
  */
-const CACHE_NAME = 'traqhaccp-patisserie-20261203-v34';
+const CACHE_NAME = 'traqhaccp-patisserie-20261203-v36';
 
 /** Assets same-origin réellement chargés par index.html. */
 const ASSETS_TO_CACHE = [
@@ -43,6 +43,12 @@ const ASSETS_TO_CACHE = [
   './js/patisserie/auth.js',
   './js/patisserie/calculations.js',
   './js/patisserie/modals.js',
+  './js/patisserie/modals-core.js',
+  './js/patisserie/modals-lots.js',
+  './js/patisserie/modals-recipes.js',
+  './js/patisserie/modals-sales.js',
+  './js/patisserie/modals-dlc.js',
+  './js/patisserie/modals-operators.js',
   './js/patisserie/recall.js',
   './js/patisserie/recuperation.js',
   './js/patisserie/etat-sauvegarde.js',
