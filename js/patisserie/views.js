@@ -474,11 +474,13 @@ export function switchView(tab) {
     document.getElementById(`view-${t}`)?.classList.add('hidden');
     const dBtn = document.getElementById(`nav-${t === 'traceability' ? 'trace' : t}`);
     if (dBtn) {
+      dBtn.removeAttribute('aria-current');
       dBtn.classList.remove('bg-zinc-900', 'dark:bg-zinc-700', 'text-white');
       dBtn.classList.add('text-zinc-600', 'dark:text-zinc-400');
     }
     const mBtn = document.getElementById(`mob-${t === 'traceability' ? 'trace' : t}`);
     if (mBtn) {
+      mBtn.removeAttribute('aria-current');
       mBtn.classList.remove('text-emerald-600', 'dark:text-emerald-400', 'font-bold', 'is-active');
       mBtn.classList.add('text-zinc-500', 'dark:text-zinc-400');
     }
@@ -489,11 +491,13 @@ export function switchView(tab) {
 
   const activeDesktop = document.getElementById(`nav-${tab === 'traceability' ? 'trace' : tab}`);
   if (activeDesktop) {
+    activeDesktop.setAttribute('aria-current', 'page');
     activeDesktop.classList.add('bg-zinc-900', 'dark:bg-zinc-700', 'text-white');
     activeDesktop.classList.remove('text-zinc-600', 'dark:text-zinc-400');
   }
   const activeMobile = document.getElementById(`mob-${tab === 'traceability' ? 'trace' : tab}`);
   if (activeMobile) {
+    activeMobile.setAttribute('aria-current', 'page');
     activeMobile.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-bold', 'is-active');
     activeMobile.classList.remove('text-zinc-500', 'dark:text-zinc-400');
   }

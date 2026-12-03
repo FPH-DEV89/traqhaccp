@@ -69,6 +69,62 @@ function setModalMode(prefix, editing) {
   }
 }
 
+/* ── Accessibilité des modales statiques ────────────────────────────────────
+   Chaque `#modal-*` reçoit role="dialog" + aria-modal + un nom accessible ; à
+   l'ouverture le focus entre dans la fenêtre et reste piégé (Tab / Maj+Tab),
+   Échap la ferme, et à la fermeture le focus revient sur le bouton d'origine. */
+const FOCUSABLES_MODALE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const modaleOuverte = (m) => !m.classList.contains('hidden') && m.getAttribute('data-open') !== 'false';
+const retourFocus = new WeakMap();
+
+function preparerModale(m) {
+  if (m.getAttribute('role')) return;
+  m.setAttribute('role', 'dialog');
+  m.setAttribute('aria-modal', 'true');
+  const titre = m.querySelector('h1, h2, h3, [id$="-modal-title"]');
+  if (titre) {
+    if (!titre.id) titre.id = `${m.id}-titre`;
+    m.setAttribute('aria-labelledby', titre.id);
+  }
+}
+
+function surToucheModale(ev) {
+  const m = ev.currentTarget;
+  if (ev.key === 'Escape') { ev.stopPropagation(); closeModals(); return; }
+  if (ev.key !== 'Tab') return;
+  const cibles = [...m.querySelectorAll(FOCUSABLES_MODALE)].filter((el) => el.offsetParent !== null);
+  if (!cibles.length) return;
+  const premier = cibles[0], dernier = cibles[cibles.length - 1];
+  if (ev.shiftKey && document.activeElement === premier) { ev.preventDefault(); dernier.focus(); }
+  else if (!ev.shiftKey && document.activeElement === dernier) { ev.preventDefault(); premier.focus(); }
+}
+
+function synchroniserModale(m) {
+  const ouverte = modaleOuverte(m);
+  if (ouverte && !retourFocus.has(m)) {
+    retourFocus.set(m, document.activeElement);
+    m.addEventListener('keydown', surToucheModale);
+    const cible = m.querySelector('input:not([type="hidden"]):not([disabled]), select, textarea') || m.querySelector(FOCUSABLES_MODALE);
+    if (cible && cible.focus) cible.focus({ preventScroll: true });
+  } else if (!ouverte && retourFocus.has(m)) {
+    m.removeEventListener('keydown', surToucheModale);
+    const precedent = retourFocus.get(m);
+    retourFocus.delete(m);
+    if (precedent && precedent.isConnected && precedent.focus) precedent.focus({ preventScroll: true });
+  }
+}
+
+function initAccessibiliteModales() {
+  const modales = [...document.querySelectorAll('[id^="modal-"]')];
+  modales.forEach(preparerModale);
+  const obs = new MutationObserver((muts) => muts.forEach((mu) => synchroniserModale(mu.target)));
+  modales.forEach((m) => obs.observe(m, { attributes: true, attributeFilter: ['class', 'data-open'] }));
+}
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAccessibiliteModales, { once: true });
+  else initAccessibiliteModales();
+}
+
 export function closeModals() {
   playBeep(320, 0.03);
   document.querySelectorAll('[id^="modal-"]').forEach(m => {

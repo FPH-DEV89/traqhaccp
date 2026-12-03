@@ -96,7 +96,7 @@
         </div>
 
         <!-- Desktop Navigation Tabs (≥1024px : en dessous, la barre tactile inférieure prend le relais) -->
-        <nav class="hidden lg:flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800/70 rounded-xl text-xs font-semibold border border-zinc-200/60 dark:border-zinc-700/60">
+        <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800/70 rounded-xl text-xs font-semibold border border-zinc-200/60 dark:border-zinc-700/60">
           <button id="nav-trace" onclick="switchView('traceability')" class="px-3.5 py-1.5 rounded-lg text-white bg-zinc-900 dark:bg-zinc-700 shadow-sm transition-all flex items-center gap-1.5">
             <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
             Traçabilité & Stocks
@@ -221,7 +221,7 @@
             </div>
             <input 
               type="text" 
-              id="searchInput"
+              id="searchInput" aria-label="Rechercher un lot ou un ingrédient"
               oninput="renderLots()"
               placeholder="Rechercher lot, ingrédient (farine, beurre, chocolat)..." 
               class="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition placeholder:text-zinc-400 shadow-sm"
@@ -458,7 +458,7 @@
   </main>
 
   <!-- Mobile Bottom Navigation Bar -->
-  <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-lg border-t border-zinc-200 dark:border-zinc-800 px-3 py-2 flex items-center justify-around text-[10px] font-medium">
+  <div role="navigation" aria-label="Navigation mobile" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-lg border-t border-zinc-200 dark:border-zinc-800 px-3 py-2 flex items-center justify-around text-[10px] font-medium">
     <button onclick="switchView('traceability')" id="mob-trace" class="flex flex-col items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
       <span>Traçabilité</span>
