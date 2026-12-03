@@ -12,10 +12,9 @@
     "test:e2e": "node tools/test-e2e-app.mjs",
     "check:norms": "node tools/check-norms-consistency.mjs",
     "serve": "python3 -m http.server 8899",
-    "guide:pdf": "PLAYWRIGHT_BROWSERS_PATH=/opt/data/.pw-browsers node tools/build-guide-pdf.mjs",
+    "guide:pdf": "node tools/build-guide-pdf.mjs",
     "guide:doc": "node tools/build-guide-doc.mjs",
-    "guide:drive": "node tools/build-guide-doc.mjs && /opt/data/.hermes/.venv-gws/bin/python tools/push-guide-drive.py --token /opt/data/google_token.json",
-    "setup:playwright": "PLAYWRIGHT_BROWSERS_PATH=/opt/data/.pw-browsers npx playwright install chromium chromium-headless-shell",
+    "setup:playwright": "npx playwright install chromium chromium-headless-shell",
     "gate:css": "node tools/check-css-cascade.mjs css",
     "gate:artifact": "node tools/check-artifact-fresh.mjs --tool graphify",
     "gate:artifact:warn": "node tools/check-artifact-fresh.mjs --tool graphify --advisory",
@@ -27,7 +26,8 @@
     "recette:provisionner": "python3 tools/recette-sync/provisionner.py",
     "recette:sync": "PLAYWRIGHT_BROWSERS_PATH=/opt/data/.pw-browsers node tools/recette-sync/recette-sync.mjs",
     "recette:client": "PLAYWRIGHT_BROWSERS_PATH=/opt/data/.pw-browsers node tools/recette-sync/recette-client.mjs",
-    "gate": "npm run gate:css && npm run gate:sw && npm run gate:sw-bump && npm run gate:sync && npm run gate:artifact:warn && npm run gate:selftest"
+    "gate": "npm run gate:css && npm run gate:sw && npm run gate:sw-bump && npm run gate:sync && npm run gate:artifact:warn && npm run gate:selftest",
+    "build:css": "npx --yes tailwindcss@3.4.17 -c tailwind.config.cjs -i css/tailwind.in.css -o css/tailwind.css --minify"
   },
   "gates": {
     "_comment": "Gates exécutables issus des bugs du 16-17/09/2026. gate = ce qui tourne avant push (rapide, sans navigateur). gate:paint exige un serveur local (npm run serve) ou APP_URL.",
