@@ -151,6 +151,7 @@ export function deleteTeamMember(id) {
   }
   const cible = state.teamMembers.find(m => m.id === id);
   if (!cible) return;
+  if (typeof confirm === 'function' && !confirm(`Retirer « ${cible.firstName} ${cible.lastName} » de l'équipe ?`)) return; // design-ignore: confirmation native demandée
   state.teamMembers = state.teamMembers.filter(m => m.id !== id);
   if (state.currentOperatorId === id && state.teamMembers[0]) {
     state.currentOperatorId = state.teamMembers[0].id;

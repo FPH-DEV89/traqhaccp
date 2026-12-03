@@ -1,6 +1,7 @@
 /**
  * TraqHACCP Pâtisserie — State & Persistence Layer
  */
+import { showToast } from './audio-toast.js';
 
 export const state = {
   establishmentId: 'serveur',
@@ -77,6 +78,7 @@ export function saveState() {
     localStorage.setItem(storageKey('establishmentName'), state.establishmentName);
   } catch (e) {
     console.warn('Erreur de sauvegarde locale :', e);
+    showToast('Sauvegarde locale impossible (stockage plein ou indisponible).');
   }
   // Jamais bloquant : le local est déjà écrit, la synchronisation n'est qu'un
   // rattrapage. Un échec ici ne doit pas remonter à l'appelant.

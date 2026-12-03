@@ -97,21 +97,15 @@ export function toggleCustomerTypeInputs(type) {
   const addressGroup = document.getElementById('delivery-address-group');
   const refLabel = document.getElementById('sale-ref-label');
   const refInput = document.getElementById('sale-customer-ref');
-  const nameInput = document.getElementById('sale-customer-name');
-  const phoneInput = document.getElementById('sale-customer-phone');
 
   if (type === 'livraison') {
     addressGroup?.classList.remove('hidden');
     if (refLabel) refLabel.innerText = 'Créneau de livraison & N° Course';
-    if (refInput) refInput.value = 'Créneau 12h-13h · #LIV-512';
-    if (nameInput && nameInput.value === 'Mme Sophie Legrand') nameInput.value = 'Cabinet Meunier & Associés';
-    if (phoneInput && phoneInput.value === '06 42 18 90 33') phoneInput.value = '01 44 20 88 12';
+    if (refInput) refInput.placeholder = 'ex. Créneau 12h-13h';
   } else {
     addressGroup?.classList.add('hidden');
     if (refLabel) refLabel.innerText = 'Heure de retrait & Réf. Commande';
-    if (refInput) refInput.value = 'Retrait 16h30 · Bon #CMD-884';
-    if (nameInput && nameInput.value === 'Cabinet Meunier & Associés') nameInput.value = 'Mme Sophie Legrand';
-    if (phoneInput && phoneInput.value === '01 44 20 88 12') phoneInput.value = '06 42 18 90 33';
+    if (refInput) refInput.placeholder = 'ex. Retrait 17h00';
   }
 }
 
@@ -141,9 +135,9 @@ export function confirmStockDepletion() {
   const marginTotal = m.marginBrute * state.pendingSaleMultiplier;
 
   const custChannel = document.getElementById('sale-customer-type')?.value || 'emporter';
-  const custName = document.getElementById('sale-customer-name')?.value.trim() || 'Client Pâtisserie';
-  const custPhone = document.getElementById('sale-customer-phone')?.value.trim() || '06 00 00 00 00';
-  const custRef = document.getElementById('sale-customer-ref')?.value.trim() || 'Commande';
+  const custName = document.getElementById('sale-customer-name')?.value.trim() || '';
+  const custPhone = document.getElementById('sale-customer-phone')?.value.trim() || '';
+  const custRef = document.getElementById('sale-customer-ref')?.value.trim() || '';
   const custAddress = custChannel === 'livraison' ? (document.getElementById('sale-customer-address')?.value.trim() || '-') : '-';
 
   const orderTypeLabel = ORDER_TYPE_LABELS[custChannel] || ORDER_TYPE_LABELS.emporter;
@@ -235,9 +229,9 @@ export function handleSaleEditSubmit(e) {
   }
 
   const channel = document.getElementById('sale-edit-type')?.value === 'livraison' ? 'livraison' : 'emporter';
-  sale.customerName = document.getElementById('sale-edit-name').value.trim() || 'Client Pâtisserie';
-  sale.customerPhone = document.getElementById('sale-edit-phone').value.trim() || '06 00 00 00 00';
-  sale.orderRef = document.getElementById('sale-edit-ref').value.trim() || 'Commande';
+  sale.customerName = document.getElementById('sale-edit-name').value.trim() || '';
+  sale.customerPhone = document.getElementById('sale-edit-phone').value.trim() || '';
+  sale.orderRef = document.getElementById('sale-edit-ref').value.trim() || '';
   sale.address = channel === 'livraison'
     ? (document.getElementById('sale-edit-address').value.trim() || '-')
     : '-';
@@ -249,7 +243,7 @@ export function handleSaleEditSubmit(e) {
   closeModals();
   renderSalesHistory();
   updateTopMetrics();
-  showToast(`Vente de ${sale.time} corrigée : client « ${sale.customerName} ».`);
+  showToast(sale.customerName ? `Vente de ${sale.time} corrigée : client « ${sale.customerName} ».` : `Vente de ${sale.time} corrigée.`);
 }
 
 /* ── Suppression d'une vente / d'un retrait (doublon, fausse manipulation) ── */
@@ -296,7 +290,7 @@ export function openSaleDeleteModal(id, index) {
   if (recap) {
     recap.innerText = [
       `${sale.time} — ${sale.recipeName} — ${sale.qty} pièce(s) — ${Number(sale.totalTTC || 0).toFixed(2)} € TTC`,
-      `Client : ${sale.customerName}`,
+      `Client : ${sale.customerName || '—'}`,
       rendus.length ? `Rendu au stock : ${rendus.join(' · ')}` : 'Aucun lot lié : rien à rendre au stock'
     ].join(' · ');
   }
@@ -334,9 +328,10 @@ export function handleSaleDeleteSubmit(e) {
   renderSalesHistory();
   updateTopMetrics();
 
+  const clientSuffix = sale.customerName ? `, ${sale.customerName}` : '';
   showToast(
     rendus.length
-      ? `${sale.recipeName} (${sale.time}, ${sale.customerName}) supprimée · stock rendu : ${rendus.join(', ')}`
-      : `${sale.recipeName} (${sale.time}, ${sale.customerName}) supprimée du registre.`
+      ? `${sale.recipeName} (${sale.time}${clientSuffix}) supprimée · stock rendu : ${rendus.join(', ')}`
+      : `${sale.recipeName} (${sale.time}${clientSuffix}) supprimée du registre.`
   );
 }

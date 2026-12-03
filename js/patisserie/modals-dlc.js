@@ -105,6 +105,7 @@ export function handleWitnessFormSubmit(e) {
 export function deleteSecondaryDlc(id) {
   const cible = state.secondaryDlcs.find(s => s.id === id);
   if (!cible) return;
+  if (typeof confirm === 'function' && !confirm(`Supprimer la DLC secondaire « ${cible.name} » ?`)) return; // design-ignore: confirmation native demandée
   state.secondaryDlcs = state.secondaryDlcs.filter(s => s.id !== id);
   saveState();
   playBeep(520, 0.06);
@@ -116,6 +117,7 @@ export function deleteSecondaryDlc(id) {
 export function deleteWitnessSample(id) {
   const cible = state.witnessSamples.find(w => w.id === id);
   if (!cible) return;
+  if (typeof confirm === 'function' && !confirm(`Supprimer l'échantillon témoin « ${cible.dishName} » ?`)) return; // design-ignore: confirmation native demandée
   state.witnessSamples = state.witnessSamples.filter(w => w.id !== id);
   saveState();
   playBeep(520, 0.06);
