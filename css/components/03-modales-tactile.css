@@ -233,7 +233,7 @@
 
 /* ---- Cibles tactiles ------------------------------------------------------ */
 @media (pointer: coarse) {
-  .btn, .seg__item, .palette__item { min-height: var(--touch); }
+  .btn, .seg__item, .palette__item, .category-pill, #pill-alerts, [id^="view-"] button.text-xs.font-semibold { min-height: var(--touch); }
   .icon-btn { min-width: var(--touch); min-height: var(--touch); }
   .checklist__check { min-width: var(--touch); min-height: var(--touch); }
 }
