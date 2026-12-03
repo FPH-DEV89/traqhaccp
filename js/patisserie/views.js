@@ -6,6 +6,16 @@ import { calculateRecipeMetrics, formatDateFr } from './calculations.js';
 import { playBeep } from './audio-toast.js';
 import { renderSettings, readSettings, esc } from './settings.js';
 import { NORMS } from '../../src/domain/haccp_norms.js';
+import { empty } from '../../src/presentation/ui.js';
+
+/** État vide standard (composant `.empty` du design system) avec action directe optionnelle. */
+function etatVide(icone, titre, texte, libelleAction, nomAction) {
+  return empty({
+    icon: icone, title: titre, body: texte,
+    actionLabel: libelleAction,
+    onAction: nomAction ? () => window[nomAction]?.() : undefined,
+  });
+}
 
 const TRASH_SVG = (s) => `<svg width="${s}" height="${s}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>`;
 const EDIT_SVG = (s) => `<svg width="${s}" height="${s}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`;
@@ -28,15 +38,7 @@ export function renderLots() {
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="col-span-full py-12 text-center">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-400 mb-3">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
-        </div>
-        <h4 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Aucun lot d'ingrédient trouvé</h4>
-        <p class="text-xs text-zinc-400 mt-1">Modifiez vos filtres ou effectuez une nouvelle réception.</p>
-      </div>
-    `;
+    grid.innerHTML = '<div class="col-span-full">' + etatVide('tag', 'Aucun lot trouvé', 'Modifiez les filtres ou enregistrez une nouvelle réception.') + '</div>';
     return;
   }
 
@@ -98,7 +100,7 @@ export function renderRecipes() {
   if (!grid) return;
 
   if (state.recipes.length === 0) {
-    grid.innerHTML = '<div style="padding:32px;font-size:13px;opacity:0.6;text\\u0061lign:center">Aucune fiche recette enregistrée. Cliquez sur "+ Nouvelle Fiche Recette" pour en créer une.</div>';
+    grid.innerHTML = etatVide('clipboard', 'Aucune fiche recette', 'Créez une première fiche pour suivre les coûts et les marges.', 'Nouvelle fiche recette', 'openNewRecipeModal');
     return;
   }
 
@@ -175,7 +177,7 @@ export function renderSalesCatalog() {
   if (!cat) return;
 
   if (state.recipes.length === 0) {
-    cat.innerHTML = '<div style="padding:24px;font-size:13px;opacity:0.6;text\\u0061lign:center">Aucune recette enregistrée pour la vente.</div>';
+    cat.innerHTML = etatVide('clipboard', 'Aucune recette à vendre', 'Créez une fiche recette pour pouvoir enregistrer des ventes.', 'Nouvelle fiche recette', 'openNewRecipeModal');
     return;
   }
 
@@ -213,7 +215,7 @@ export function renderSalesHistory() {
   if (!hist) return;
 
   if (state.salesHistory.length === 0) {
-    hist.innerHTML = '<tr><td colspan="7" style="padding:24px;font-size:13px;opacity:0.6;text\\u0061lign:center">Aucune vente enregistrée pour le moment.</td></tr>';
+    hist.innerHTML = '<tr><td colspan="7">' + etatVide('tag', 'Aucune vente', 'Les ventes enregistrées apparaîtront ici.') + '</td></tr>';
     return;
   }
 
@@ -267,7 +269,7 @@ export function renderSecondaryDlcs() {
   if (!container) return;
 
   if (state.secondaryDlcs.length === 0) {
-    container.innerHTML = '<div style="padding:24px;font-size:13px;opacity:0.6;text\\u0061lign:center">Aucune DLC secondaire active.</div>';
+    container.innerHTML = etatVide('clock', 'Aucune DLC secondaire active', 'Ouvrez une DLC secondaire dès qu\'un produit est entamé.', 'Nouvelle DLC secondaire', 'openNewSecondaryDlcModal');
     return;
   }
 
@@ -303,7 +305,7 @@ export function renderWitnessSamples() {
   if (!container) return;
 
   if (state.witnessSamples.length === 0) {
-    container.innerHTML = '<div style="padding:24px;font-size:13px;opacity:0.6;text\\u0061lign:center">Aucun échantillon témoin enregistré.</div>';
+    container.innerHTML = etatVide('thermometer', 'Aucun échantillon témoin', 'Les échantillons enregistrés sont listés ici.', 'Enregistrer un échantillon', 'openWitnessSampleModal');
     return;
   }
 
@@ -350,7 +352,7 @@ export function renderTeamGrid() {
   if (!container) return;
 
   if (state.teamMembers.length === 0) {
-    container.innerHTML = '<div style="padding:24px;font-size:13px;opacity:0.6;text\\u0061lign:center">Aucun membre d\'équipe enregistré.</div>';
+    container.innerHTML = etatVide('users', 'Aucun membre dans l\'équipe', 'Ajoutez les personnes qui saisissent les relevés.', 'Ajouter un utilisateur', 'openAddUserModal');
     return;
   }
 
