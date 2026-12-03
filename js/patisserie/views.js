@@ -487,6 +487,8 @@ export function switchView(tab) {
   });
 
   document.getElementById(`view-${tab}`)?.classList.remove('hidden');
+  // KPI utiles sur Traçabilité seulement : ailleurs ils repoussent le contenu de ~300 px sur mobile
+  document.getElementById('kpi-grid')?.classList.toggle('hidden', tab !== 'traceability');
   if (tab === 'reglages') renderSettings();
 
   const activeDesktop = document.getElementById(`nav-${tab === 'traceability' ? 'trace' : tab}`);
