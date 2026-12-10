@@ -22,7 +22,7 @@
  * Les chemins ci-dessous correspondent aux fichiers RÉELLEMENT référencés par l'app livrée
  * (index.html → js/patisserie/app.js → fermeture d'imports).
  */
-const CACHE_NAME = 'traqhaccp-patisserie-20261210-v43';
+const CACHE_NAME = 'traqhaccp-patisserie-20261210-v44';
 
 /** Assets same-origin réellement chargés par index.html. */
 const ASSETS_TO_CACHE = [
@@ -59,6 +59,7 @@ const ASSETS_TO_CACHE = [
   './js/patisserie/settings-data.js',
   './js/patisserie/settings-norms.js',
   './js/patisserie/notifications.js',
+  './js/patisserie/gains-rapides.js',
   // Socle importé par js/patisserie (fermeture d'imports réelle)
   './src/domain/constants.js',
   './src/domain/haccp_norms.js',

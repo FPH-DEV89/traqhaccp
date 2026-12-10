@@ -12,6 +12,7 @@ import {
 } from './state.js';
 import { calculateRecipeMetrics, formatDateFr } from './calculations.js';
 import { demarrerAlertes } from './notifications.js';
+import { imprimerEtiquetteDlc, dupliquerDlcSecondaire } from './gains-rapides.js';
 import { 
   renderLots, 
   renderRecipes, 
@@ -155,6 +156,8 @@ window.handleOperatorPinInput = handleOperatorPinInput;
 window.deleteLot = deleteLot;
 window.deleteRecipe = deleteRecipe;
 window.deleteSecondaryDlc = deleteSecondaryDlc;
+window.imprimerEtiquetteDlc = imprimerEtiquetteDlc;
+window.dupliquerDlcSecondaire = (id) => dupliquerDlcSecondaire(id, openNewSecondaryDlcModal);
 window.deleteWitnessSample = deleteWitnessSample;
 window.deleteTeamMember = deleteTeamMember;
 window.afficherPortailConnexion = afficherPortailConnexion;

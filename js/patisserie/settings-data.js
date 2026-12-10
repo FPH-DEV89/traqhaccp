@@ -17,6 +17,7 @@
 
 import { state, saveState, normaliserIds } from './state.js';
 import { STORAGE_KEYS, APP_VERSION } from '../../src/domain/constants.js';
+import { exporterCsv } from './gains-rapides.js';
 import { renderArchivePdf, brancherArchivePdf } from './archive.js';
 
 /* ── Valeurs livrées — jamais persistées telles quelles ─────────────── */
@@ -433,6 +434,8 @@ function renderDonnees(ctx) {
     }
   });
 
+  ctx.registerAction('csv-exporter', () => exporterCsv());
+
   ctx.registerAction('archive-restaurer', (c) => {
     if (pendingImport) {
       const bilan = applyArchive(pendingImport);
@@ -504,6 +507,8 @@ function renderDonnees(ctx) {
         `<span class="mark ${sauvegarde.marque}"><span class="mark__label">${ctx.esc(sauvegarde.label)}</span></span>`)}
       ${ctx.settingRow('Exporter le registre', 'Télécharge un fichier JSON complet. Les codes PIN de la brigade en sont exclus.',
         `<button type="button" class="btn btn--ghost" data-settings-action="archive-exporter">${ctx.icon('download', 16)} Télécharger</button>`)}
+      ${ctx.settingRow('Exporter en tableur (CSV)', 'Lots, DLC secondaires et échantillons témoins, lisibles dans Excel.',
+        `<button type="button" class="btn btn--ghost" data-settings-action="csv-exporter">${ctx.icon('download', 16)} CSV</button>`)}
       ${pendingImport
         ? ctx.settingRow('Restaurer une archive', `Fichier vérifié : ${pendingImportName}. La restauration remplace le registre actuel : confirmez ou annulez.`,
           `<button type="button" class="btn btn--danger" data-settings-action="archive-restaurer">Confirmer la restauration</button>
