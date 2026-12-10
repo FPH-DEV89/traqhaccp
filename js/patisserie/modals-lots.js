@@ -6,6 +6,7 @@ import { todayLocalIso } from './calculations.js';
 import { playBeep, showToast } from './audio-toast.js';
 import { compressImage, extractLabelData } from './ai-scanner.js';
 import { renderLots, renderRecallOptions, renderRecipes, renderSalesCatalog, renderSecondaryDlcs, updateTopMetrics } from './views.js';
+import { remplirSuggestions } from './gains-rapides.js';
 import { closeModals, nomOperateurCourant, retrouverParId, setModalMode } from './modals-core.js';
 
 /* ── Édition d'un lot existant ──────────────────────────────────────────
@@ -34,6 +35,7 @@ export function openNewEntryModal() {
   playBeep(520, 0.04);
   editingLotId = null;
   document.getElementById('trace-form')?.reset();
+  remplirSuggestions();
   setModalMode('entry', null);
   const m = document.getElementById('modal-entry');
   m?.classList.remove('hidden');

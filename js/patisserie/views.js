@@ -280,6 +280,8 @@ export function renderSecondaryDlcs() {
           ${esc(item.type)}
         </span>
         <span class="text-[11px] text-zinc-400 font-mono">Lot mère: ${esc(item.parentLot)}</span>
+        <button type="button" onclick="imprimerEtiquetteDlc('${esc(item.id)}')" class="icon-btn icon-btn--sm" title="Imprimer l'étiquette" aria-label="Imprimer l'étiquette"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9.5V4.5h8v5M5 9.5h14v6h-3M8 13.5h8v6H8z"/></svg></button>
+        <button type="button" onclick="dupliquerDlcSecondaire('${esc(item.id)}')" class="icon-btn icon-btn--sm" title="Refaire cette préparation aujourd'hui" aria-label="Refaire cette préparation aujourd'hui"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v10H9zM5 15V5h10"/></svg></button>
         <button type="button" onclick="deleteSecondaryDlc('${esc(item.id)}')" class="icon-btn icon-btn--sm icon-btn--danger" title="Retirer cette DLC secondaire" aria-label="Retirer cette DLC secondaire">${TRASH_SVG(13)}</button>
       </div>
       <div>
