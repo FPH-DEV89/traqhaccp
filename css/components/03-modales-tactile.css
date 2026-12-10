@@ -244,3 +244,9 @@ body .text-\[10px\], body .text-\[11px\] { font-size: 12px; }
 
 /* Téléphone : la déconnexion reste dans Réglages ; libère la place du titre dans l'en-tête */
 @media (max-width: 480px) { header button[onclick="deconnecterEtablissement()"] { display: none; } }
+
+/* iPhone : la barre d'onglets fixe + la zone sûre (home indicator) masquaient le bas des formulaires (bouton Enregistrer) */
+@media (max-width: 1023px) {
+  body.pb-20 { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  div[aria-label="Navigation mobile"] { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+}
