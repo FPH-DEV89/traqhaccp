@@ -247,6 +247,6 @@ body .text-\[10px\], body .text-\[11px\] { font-size: 12px; }
 
 /* iPhone : la barre d'onglets fixe + la zone sûre (home indicator) masquaient le bas des formulaires (bouton Enregistrer) */
 @media (max-width: 1023px) {
-  body.pb-20 { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  body > main[class] { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } /* body est h-full : son padding ne s'ajoute pas au défilement */
   div[aria-label="Navigation mobile"] { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
 }
